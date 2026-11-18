@@ -15,7 +15,13 @@
     <img src="https://img.shields.io/badge/GitHub-Eval_Code-black.svg?logo=github&logoColor=white" alt="GitHub Repository">
   </a>
   <a href="https://rrc.cvc.uab.es/?ch=34">
-    <img src="https://img.shields.io/badge/RRC-Competition_Platform-green.svg" alt="RRC Competition Platform">
+    <img src="https://img.shields.io/badge/RRC-Platform-green.svg" alt="RRC Platform">
+  </a>
+  <a href="https://arxiv.org/abs/2609.25055">
+    <img src="https://img.shields.io/badge/📄_Paper-arXiv-b31b1b.svg" alt="arXiv Paper">
+  </a>
+  <a href="https://link.springer.com/chapter/10.1007/978-3-032-36042-7_20">
+    <img src="https://img.shields.io/badge/📘_Springer-ICDAR_2026-blue.svg" alt="Springer Chapter">
   </a>
 </p>
 
@@ -23,41 +29,16 @@ Building upon previous DocVQA benchmarks, this evaluation dataset introduces cha
 
 By expanding coverage to new document domains and introducing richer question types, this benchmark seeks to push the boundaries of multimodal reasoning and promote the development of more general, robust document understanding models.
 
-## 🏆 Competition Hosting & Datasets
+## 🏆 Competition Overview
 
-The official DocVQA 2026 competition is hosted on the **Robust Reading Competition (RRC)** platform, which provides the standardized framework for our leaderboards, submissions, and result tracking.
+The DocVQA 2026 competition ran at **ICDAR 2026** (Vienna, Austria) on the **Robust Reading Competition (RRC)** platform and is now closed. The competition report is published in the ICDAR 2026 proceedings ([Springer](https://link.springer.com/chapter/10.1007/978-3-032-36042-7_20)) and on [arXiv](https://arxiv.org/abs/2609.25055).
 
-<p align="center">
-  <a href="https://rrc.cvc.uab.es/?ch=34" style="background-color: #007bff; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 18px; display: inline-block;">
-    Join the Challenge on the RRC Platform
-  </a>
-</p>
+Evaluation on the test set is still possible on the [RRC platform](https://rrc.cvc.uab.es/?ch=34); submissions are listed on the leaderboard out of competition.
 
 The benchmark includes:
 
 - **Validation set** — contains public answers and is intended for local development and experimentation. It can be evaluated locally using the official evaluation code or online via the RRC platform.
 - **Test set** — contains **private answers** and is used for the official competition ranking. It can only be evaluated through the official RRC platform.
-
-## 📋 Participation Requirements
-
-To participate in the competition:
-
-1. A method must be submitted on the **test set by April 3, 2026** on the RRC platform.
-2. A **one or two page report** must be submitted by email to **docvqa@cvc.uab.cat** by **April 17, 2026**.
-
-These reports will be included in the competition publication in the proceedings of the **International Conference on Document Analysis and Recognition (ICDAR)**, held in **Vienna, Austria**.
-
-## 📊 Competition Categories
-
-There are **three participation categories**, depending on the total number of parameters of the submitted method.
-
-This count must include, all parameters whether active or not, and all parameters across all models used in agentic systems.
-
-Categories:
-
-- **Up to 8B parameters**
-- **Over 8B parameters and up to 35B**
-- **Over 35B parameters**
 
 ## Load & Inspect the Data
 
@@ -146,7 +127,9 @@ for q, q_id, a in zip(questions['question'], questions['question_id'], answers['
 ```
 </details>
 
-## Results
+## Preliminary Baseline Results (Validation Set)
+
+For the final test-set results of the competition, see the [report](https://arxiv.org/abs/2609.25055).
 
 <p align="center">
   <img src="./assets/results_chart.jpg" alt="DocVQA 2026 Results Chart" width="80%">
@@ -243,9 +226,9 @@ for q, q_id, a in zip(questions['question'], questions['question_id'], answers['
 
 --------
 
-## 📝 Submission Guidelines & Formatting Rules
+## 📝 Answer Formatting Rules
 
-To ensure fair and accurate evaluation across all participants, submissions are evaluated using automated metrics. Therefore, all model outputs must strictly adhere to the following formatting rules:
+To ensure fair and accurate evaluation, submissions are evaluated using automated metrics. Therefore, all model outputs must strictly adhere to the following formatting rules:
 
 * **Source Adherence:** Only provide answers found directly within the document. If the question is unanswerable given the provided image, the response must be exactly: `"Unknown"`.
 * **Multiple Answers:** List multiple answers in their order of appearance, separated by a comma and a single space. **Do not** use the word "and". *(Example: `Answer A, Answer B`)*
@@ -283,8 +266,23 @@ The dataset consists of:
 1.  **Images:** High-resolution PNG renders of document pages located in the `images/` directory.
 2.  **Annotations:** A Parquet file (`val.parquet`) containing the questions, answers, and references to the image paths.
 
+## Citation
+
+```bibtex
+@misc{llabres2026docvqa,
+  title         = {ICDAR2026 Competition on Multimodal Reasoning over Documents in Multiple Domains},
+  author        = {Llabr{\'e}s, Artemis and Serra Ortega, Marc and Ockier, Tom{\`a}s and Ortega Cuadra, Samuel and Singh, Amritpal and Georgakilas, Christos and Barsky, Andrey and Valveny, Ernest and Karatzas, Dimosthenis},
+  year          = {2026},
+  eprint        = {2609.25055},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2609.25055}
+}
+```
+
+Published version: [Springer](https://link.springer.com/chapter/10.1007/978-3-032-36042-7_20)
+
 ## Contact
 
-For questions, technical support, or inquiries regarding the DocVQA 2026 dataset and competition framework: **docvqa@cvc.uab.cat**
+For questions, technical support, or inquiries regarding the DocVQA 2026 dataset: **docvqa@cvc.uab.cat**
 
-For participation, leaderboard, and submissions please use the **RRC platform**: https://rrc.cvc.uab.es/?ch=34
+For out-of-competition test-set submissions and the leaderboard, use the **RRC platform**: https://rrc.cvc.uab.es/?ch=34
